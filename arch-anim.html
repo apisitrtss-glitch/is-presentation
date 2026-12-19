@@ -1,0 +1,218 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>System Architecture — animated arrows</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=Anuphan:wght@400;600&display=swap"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:2000px;background:#f7f9fc;font-family:Inter,Anuphan,system-ui,sans-serif;color:#13203a;padding:26px 30px}
+h1{text-align:center;font-size:54px;font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+h1 span{color:#2a6bd6}
+.frame{border:4px solid #1b2f5c;border-radius:30px;padding:16px;background:#fff}
+.gov{display:flex;align-items:center;background:linear-gradient(#1c3a74,#13285a);border-radius:20px;padding:16px 22px;color:#fff;gap:0}
+.gov .lead{font-size:34px;font-weight:800;display:flex;align-items:center;gap:12px;padding-right:22px;border-right:2px solid rgba(255,255,255,.3)}
+.gov .it{flex:1;display:flex;align-items:center;gap:10px;padding:0 14px;border-right:2px solid rgba(255,255,255,.25)}
+.gov .it:last-child{border:0}
+.gov .ic{font-size:28px}
+.gov b{display:block;font-size:19px;font-weight:700}
+.gov small{display:block;font-size:14.5px;opacity:.8;line-height:1.3}
+.mid{display:grid;grid-template-columns:320px 40px 1fr 40px 330px;gap:0;margin-top:16px}
+.box{border-radius:18px;padding:16px;border:2px solid #cfdcf2;background:#eef4fd}
+.box h2{font-size:25px;font-weight:800;color:#1b3a78;text-align:center;line-height:1.2}
+.box h2 small{display:block;font-size:17px;font-weight:600;color:#3c5687}
+.pill{display:flex;gap:10px;align-items:center;border:2px solid #b9a6ef;background:#f3effe;border-radius:12px;padding:10px 12px;margin:14px 0}
+.pill b{color:#5a3fc0;font-size:20px;display:block}
+.pill small{color:#5a3fc0;font-size:14px}
+ul{list-style:none}
+li{font-size:17px;line-height:1.38;padding-left:18px;position:relative;margin:7px 0}
+li:before{content:"";position:absolute;left:3px;top:10px;width:6px;height:6px;border-radius:50%;background:#13203a}
+.proc{background:#eef4fd}
+.proc .hd{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px}
+.proc .hd .gh{font-size:26px;font-weight:800;color:#13203a}
+.stages{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:stretch}
+.st{border-radius:14px;padding:12px 12px 10px;border:2px solid}
+.st li{font-size:17.5px}
+.st h3{text-align:center;font-size:24px;font-weight:800}
+.st h3 small{display:block;font-size:16px;font-weight:600}
+.st .db{text-align:center;font-size:40px;margin:6px 0}
+.br{background:#fdebdc;border-color:#f0b98a}.br h3{color:#7a3a10}
+.sv{background:#e3eefc;border-color:#9fc0ee}.sv h3{color:#1b3a78}
+.gd{background:#fdf3cf;border-color:#efd27a}.gd h3{color:#7a5a00}
+.ai{display:flex;flex-direction:column;gap:10px}
+.aic{border:2px solid #b9a6ef;background:#f6f2ff;border-radius:14px;padding:10px 12px}
+.aic b{font-size:19px;color:#4b31b0}
+.aic small{display:block;font-size:14.5px;color:#4b31b0;opacity:.85;margin-bottom:2px}
+.aic li{font-size:15px;margin:3px 0}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:#6d4fd1;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.cons{background:#f1ecfd;border-color:#c8b6f2}
+.cons h2{color:#5a3fc0}
+.cc{background:#fff;border:2px solid #d9cff6;border-radius:14px;padding:12px 14px;margin-top:12px;display:flex;gap:12px}
+.cc .ic{font-size:40px}
+.cc b{font-size:21px;font-weight:800;display:block}
+.cc li{font-size:15.5px;margin:4px 0}
+.arrow{color:#2a6bd6;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.app{margin-top:16px;border:2px solid #9ad3a6;border-radius:20px;overflow:hidden}
+.app .bar{background:linear-gradient(#2fae4a,#1f9a3a);color:#fff;text-align:center;font-size:30px;font-weight:800;padding:10px}
+.app .bar small{font-weight:500;font-size:24px;opacity:.9}
+.row{display:grid;grid-template-columns:1fr 44px 1.15fr 44px 1.2fr 44px 1fr;align-items:stretch;padding:16px;background:#f2fbf4}
+.ac{background:#fff;border:2px solid #cbe9d2;border-radius:16px;padding:14px 16px;display:flex;gap:14px}
+.ac .ic{font-size:46px;line-height:1}
+.ac b{font-size:23px;font-weight:800;display:block;margin-bottom:2px}
+.ac li{font-size:16px;margin:4px 0}
+.ac.aif{background:#f6f2ff;border-color:#c8b6f2}.ac.aif b{color:#4b31b0}
+.dbl{color:#1f9a3a;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.load{display:flex;justify-content:center;align-items:center;gap:12px;margin:10px 0 -4px;color:#5a3fc0;font-size:19px;font-weight:700}.load .a{font-size:34px;line-height:1}
+</style>
+<style>
+body{background:#f6f3ec;color:#1d2433}
+h1{font-family:Newsreader,"Noto Serif Thai",Georgia,serif;font-weight:500;letter-spacing:-.01em}
+h1 span{color:#1f6b4f;font-style:italic}
+.frame{border:1px solid #e2ddd2;border-radius:28px;background:#fffdf9;box-shadow:0 24px 50px -34px rgba(29,36,51,.45)}
+.gov{background:#1d2433;border-radius:999px;padding:14px 30px}
+.gov .lead{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:32px;border-right-color:rgba(255,255,255,.18)}
+.gov .it{border-right:1px solid rgba(255,255,255,.14)}
+.gov .it svg{stroke:#8fd3b0 !important}
+.gov small{opacity:.7}
+.box{background:#fff;border:1px solid #e2ddd2;border-top:5px solid #1f6b4f;border-radius:16px;box-shadow:0 14px 30px -26px rgba(29,36,51,.5)}
+.box h2{font-family:Newsreader,Georgia,serif;font-weight:600;color:#1d2433;font-size:28px}
+.box h2 small{font-family:Inter,Anuphan,sans-serif;color:#6f7485;font-weight:500}
+.proc{background:#fff}
+.proc .hd .gh{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:30px}
+.proc .hd span:last-child{color:#6f7485 !important}
+.pill{border:1px dashed #c6b8ee;background:#f5f1fd}
+.pill b,.pill small{color:#4b34a8}
+li:before{background:#1f6b4f;border-radius:2px;transform:rotate(45deg);width:5px;height:5px}
+.st{border:1px solid #e2ddd2;background:#fbf9f4;border-left-width:6px;border-radius:12px}
+.st h3{font-family:Newsreader,Georgia,serif;font-weight:600;color:#1d2433 !important}
+.st h3 small{font-family:Inter,Anuphan,sans-serif;color:#6f7485;font-weight:500}
+.br{border-left-color:#c98a5a}.sv{border-left-color:#5b8fd0}.gd{border-left-color:#d6b04a}
+.aic{background:#f5f1fd;border:1px dashed #c6b8ee}
+.aic b{color:#3e2a8c}.aic small{color:#5b4a99}
+.tag{background:#3e2a8c}
+.cons{background:#fff;border-top-color:#6a4fc8}
+.cons h2{color:#1d2433}
+.cc{border:1px solid #e2ddd2;background:#fbf9f4}
+.cc:first-of-type{background:#1d2433;color:#fff;border-color:#1d2433}
+.cc:first-of-type li:before{background:#8fd3b0}
+.cc b{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:23px}
+.arrow{color:#1f6b4f}
+.load{color:#1f6b4f}
+.app{border:1px solid #e2ddd2;border-radius:20px;background:#fff}
+.app .bar{background:transparent;color:#1d2433;font-family:Newsreader,Georgia,serif;font-weight:600;border-bottom:1px solid #e2ddd2;text-align:left;padding:14px 24px}
+.app .bar small{font-family:Inter,Anuphan,sans-serif;color:#6f7485;font-size:20px}
+.row{background:#fff}
+.ac{border:1px solid #e2ddd2;background:#fbf9f4;border-radius:14px}
+.ac b{font-family:Newsreader,Georgia,serif;font-weight:600}
+.ac.aif{background:#f5f1fd;border:1px dashed #c6b8ee}.ac.aif b{color:#3e2a8c}
+.dbl{color:#1f6b4f}
+.sig{margin-top:12px;border:1px solid #cfe3d7;background:#eef6f1;border-radius:10px;padding:10px 12px}
+.sig .sk{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1f6b4f;margin-bottom:4px}
+.sig div{font-size:14.5px;line-height:1.4;margin:3px 0}
+.sig b{color:#1f6b4f}
+
+html,body{margin:0;height:100%}
+body{width:auto !important;padding:0 !important;overflow:hidden;background:#f6f3ec}
+#stage{position:absolute;left:0;top:0;width:2000px;padding:26px 30px 30px;transform-origin:0 0}
+/* pipeline arrows: nudge right, one after another */
+.mid > .arrow,.stages > .arrow{font-size:30px !important;color:#1f6b4f;animation:nudgeR 1.6s ease-in-out infinite}
+@keyframes nudgeR{0%,100%{transform:translateX(-5px);opacity:.35}50%{transform:translateX(6px);opacity:1}}
+/* app row: one arrow out, one back, alternating */
+.row > .dbl{flex-direction:column;gap:2px;font-size:26px !important}
+.row > .dbl span{display:block;line-height:1;animation:1.6s ease-in-out infinite}
+.row > .dbl .go{animation-name:nudgeR;animation-delay:var(--d,0s)}
+.row > .dbl .back{animation-name:nudgeL;animation-delay:calc(var(--d,0s) + .8s)}
+@keyframes nudgeL{0%,100%{transform:translateX(5px);opacity:.35}50%{transform:translateX(-6px);opacity:1}}
+/* load into Supabase: bob down */
+.load .a{display:inline-block;animation:nudgeD 1.4s ease-in-out infinite}
+.load .a:last-child{animation-delay:.2s}
+@keyframes nudgeD{0%,100%{transform:translateY(-4px);opacity:.4}50%{transform:translateY(5px);opacity:1}}
+.embed body{background:transparent}
+.embed h1{display:none}
+.embed #stage{padding:6px 10px}
+</style></head><body><div id="stage">
+<h1>AI Supply Chain Network <span>· System Architecture</span></h1>
+<div class="frame">
+ <div class="gov">
+  <div class="lead"><svg viewBox="0 0 24 24" width="38" height="38" style="flex:none;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Data Governance</div>
+  <div class="it"><svg viewBox="0 0 24 24" width="26" height="26" style="flex:none;stroke:#1f6b4f;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><div><b>Evidence for every link</b><small>quote + source filing</small></div></div>
+  <div class="it"><svg viewBox="0 0 24 24" width="26" height="26" style="flex:none;stroke:#1f6b4f;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/></svg><div><b>Human review</b><small>every edge checked</small></div></div>
+  <div class="it"><svg viewBox="0 0 24 24" width="26" height="26" style="flex:none;stroke:#1f6b4f;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><div><b>Reproducible runs</b><small>frozen data (6–8 Dec) · results versioned in git</small></div></div>
+  <div class="it"><svg viewBox="0 0 24 24" width="26" height="26" style="flex:none;stroke:#1f6b4f;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>Access control</b><small>read-only database · keys server-side</small></div></div>
+  <div class="it"><svg viewBox="0 0 24 24" width="26" height="26" style="flex:none;stroke:#1f6b4f;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5"/></svg><div><b>Responsible AI</b><small>no invented numbers · no buy/sell advice</small></div></div>
+ </div>
+
+ <div class="mid">
+  <div class="box">
+   <h2>Data Ingestion<small>(Orchestration)</small></h2>
+   <div class="pill"><svg viewBox="0 0 24 24" width="30" height="30" style="flex:none;stroke:#6a4fc8;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><div><b>GitHub Actions</b><small>scheduled · Python pipeline P1→P13 · ~5 min/run</small></div></div>
+   <ul>
+    <li><b>SEC EDGAR</b> — N-PORT · 10-K · 20-F</li>
+    <li><b>News</b> — 9,880 articles (Tom's Hardware · SemiEngineering)</li>
+    <li><b>Prices · market cap · FX</b> — Yahoo Finance</li>
+    <li><b>Attention</b> — Wikipedia monthly page views</li>
+    <li><b>Events</b> — 18 real supply-chain events, with sources</li>
+    <li>29 AI ETFs as the starting universe</li>
+   </ul>
+  </div>
+  <div class="arrow">➜</div>
+  <div class="box proc">
+   <div class="hd"><span class="gh">Data Processing Pipeline</span><span style="font-size:19px;color:#3c5687;font-weight:600">(Python · P1 → P13)</span></div>
+   <div class="stages">
+    <div class="st br"><h3>Raw<small>(collected)</small></h3><div class="db"><svg viewBox="0 0 24 24" width="44" height="44" style="flex:none;stroke:#9a5a2a;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></div><ul>
+      <li>853 companies from ETF holdings (N-PORT)</li><li>58 SEC filings → 2,468 key paragraphs</li><li>500 trading days of prices</li><li>9,880 news articles</li><li>Market cap · analyst count · FX</li><li>12 months of Wikipedia page views</li><li>18 supply-chain events</li></ul></div>
+    <div class="arrow" style="font-size:24px">➜</div>
+    <div class="st sv"><h3>Extracted<small>(Gen AI + human)</small></h3><div class="db"><svg viewBox="0 0 24 24" width="44" height="44" style="flex:none;stroke:#2f5f9e;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></div><ul>
+      <li>Human checks every link: 99.0% correct</li><li>Blind test set labelled by hand · Claude labels spot-checked (~93% correct)</li><li>99 relationships → 93 edges · 68 companies</li></ul>
+      <div class="aic" style="margin-top:12px"><b>Claude <span class="tag">Gen AI</span></b><small>extracts relationships</small><ul><li>reads paragraphs with a codebook · 99% correct on reviewed links</li></ul></div>
+      <div class="aic" style="margin-top:8px"><b>Distilled model</b><small>TF-IDF + logistic regression</small><ul><li>learns from Claude's labels · runs free · about 53% of Claude's score</li></ul></div>
+    </div>
+    <div class="arrow" style="font-size:24px">➜</div>
+    <div class="st gd"><h3>Analytical<small>(ready to use)</small></h3><div class="db"><svg viewBox="0 0 24 24" width="44" height="44" style="flex:none;stroke:#8a6a10;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></div><ul>
+      <li>3-tier supply-chain graph</li><li>Hidden Score · health grade A–D</li><li>1,830 price pairs · 666 news pairs</li><li>Event study: 18 events</li></ul>
+      <div class="sig"><div class="sk">Significant results</div>
+       <div><b>H1</b> linked companies' prices move together more · p 0.005</div>
+       <div><b>H4</b> shared suppliers explain portfolio moves · p 0.03</div>
+       <div><b>H5</b> NVIDIA's suppliers follow its earnings on day 0 · p 0.009</div></div></div>
+   </div>
+  </div>
+
+  <div class="arrow">➜</div>
+  <div class="box cons">
+   <h2>Data Consumers</h2>
+   <div class="cc"><span class="ic"><svg viewBox="0 0 24 24" width="34" height="34" style="flex:none;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.8 0 4.8 1.8 5.5 4.9"/></svg></span><div><b>Retail investors</b><ul><li>See who is behind their stocks</li><li>Find overlooked stocks</li><li>Simulate supplier shocks</li></ul></div></div>
+   <div class="cc"><span class="ic"><svg viewBox="0 0 24 24" width="34" height="34" style="flex:none;stroke:#1f6b4f;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></span><div><b>Researchers / instructors</b><ul><li>Evidence behind every link</li><li>Market tests & event study</li></ul></div></div>
+  </div>
+ </div>
+
+ <div class="load"><span class="a">⬇</span>pipeline loads results into Supabase every run<span class="a">⬇</span></div>
+ <div class="app">
+  <div class="bar">Platform Application</div>
+  <div class="row">
+   <div class="ac"><span class="ic"><svg viewBox="0 0 24 24" width="40" height="40" style="flex:none;stroke:#1f6b4f;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span><div><b>Supabase<br>(PostgreSQL)</b><ul><li>16 tables loaded every run</li><li>RPC: graph, portfolio overview, scenario, risk</li><li>Row-level security: read-only (usage log insert-only)</li></ul></div></div>
+   <div class="dbl"><span class="go">→</span><span class="back">←</span></div>
+   <div class="ac"><span class="ic"><svg viewBox="0 0 24 24" width="40" height="40" style="flex:none;stroke:#1f6b4f;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><div><b>Web Application</b><ul><li>Next.js on Vercel · data updated daily</li><li>Interactive supply-chain graph</li><li>Portfolio health & what-if simulation</li></ul></div></div>
+   <div class="dbl"><span class="go">→</span><span class="back">←</span></div>
+   <div class="ac aif"><span class="ic"><svg viewBox="0 0 24 24" width="40" height="40" style="flex:none;stroke:#6a4fc8;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><div><b>AI Features (in web app)</b><ul><li><span style="font-weight:700;color:#3e2a8c">Gemini</span> <span class="tag">Gen AI</span> writes the summary of each simulation, in Thai</li><li>numbers come from rules · none invented by AI</li><li>Alerts when a portfolio's supply chain changes</li></ul></div></div>
+   <div class="dbl"><span class="go">→</span><span class="back">←</span></div>
+   <div class="ac"><span class="ic"><svg viewBox="0 0 24 24" width="40" height="40" style="flex:none;stroke:#1f6b4f;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><div><b>Users</b><ul><li>Build a portfolio</li><li>Run "what if" scenarios</li><li>Explore hidden stocks</li></ul></div></div>
+  </div>
+ </div>
+</div>
+</div>
+<script>
+(() => {
+  const st = document.getElementById('stage');
+  if (/embed/.test(location.search)) document.documentElement.classList.add('embed');
+  // stagger the pipeline arrows left to right so the motion reads as one wave
+  [...document.querySelectorAll('.mid > .arrow, .stages > .arrow')]
+    .sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left)
+    .forEach((el, i) => el.style.animationDelay = (i * 0.28) + 's');
+  [...document.querySelectorAll('.row > .dbl')].forEach((el, i) => el.style.setProperty('--d', (i * 0.3) + 's'));
+  const EMB = /embed/.test(location.search);
+  // In the slide: let the layout widen to the frame's shape so the boxes fill the whole width (no empty sides).
+  const fit = () => {
+    let W = 2000;
+    if (EMB) for (let i = 0; i < 4; i++) { st.style.width = W + 'px'; const k0 = innerHeight / st.offsetHeight; W = Math.max(1500, innerWidth / k0); }
+    st.style.width = W + 'px';
+    const k = Math.min(innerWidth / W, innerHeight / st.offsetHeight);
+    st.style.transform = 'scale(' + k + ')'; st.style.left = (innerWidth - W * k) / 2 + 'px'; st.style.top = Math.max(0, (innerHeight - st.offsetHeight * k) / 2) + 'px';
+  };
+  addEventListener('resize', fit); fit(); document.fonts && document.fonts.ready.then(fit);
+})();
+</script>
+</body></html>
